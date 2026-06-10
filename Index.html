@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Built From Zero — 12-Week Beginner Fitness Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black:   #0D0D0D;
+    --steel:   #1A1A2E;
+    --orange:  #E8611A;
+    --orange2: #FF8C42;
+    --white:   #F5F5F0;
+    --muted:   #9A9A9A;
+    --card:    #161622;
+    --border:  #2A2A3E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,97,26,0.18) 0%, transparent 70%),
+                var(--black);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--orange), transparent);
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    border: 1px solid rgba(232,97,26,0.4);
+    padding: 6px 18px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+  }
+
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(56px, 12vw, 110px);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .hero-title span {
+    display: block;
+    background: linear-gradient(135deg, var(--orange), var(--orange2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: var(--muted);
+    max-width: 520px;
+    margin: 28px auto 48px;
+    line-height: 1.7;
+  }
+
+  .hero-sub strong { color: var(--white); }
+
+  .price-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 60px;
+    padding: 10px 10px 10px 24px;
+    margin-bottom: 18px;
+  }
+
+  .price-old {
+    font-size: 15px;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .price-new {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--orange);
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--orange), var(--orange2));
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 18px 48px;
+    border-radius: 4px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 0 40px rgba(232,97,26,0.35);
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 60px rgba(232,97,26,0.5);
+  }
+
+  .trust-row {
+    display: flex;
+    gap: 28px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 36px;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .trust-item .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--orange);
+    flex-shrink: 0;
+  }
+
+  /* ── PAIN ── */
+  .pain {
+    padding: 80px 24px;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 20px;
+  }
+
+  .pain-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin-bottom: 32px;
+  }
+
+  .pain-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: left;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .pain-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 16px;
+    color: #ccc;
+    padding: 16px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .pain-list li .x {
+    color: #E84040;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    text-align: center;
+    padding: 20px 24px 60px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── WHAT'S INSIDE ── */
+  .inside {
+    padding: 0 24px 80px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .inside-header {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  .inside-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 7vw, 60px);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .weeks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .week-card {
+    background: var(--card);
+    padding: 28px 24px;
+    transition: background 0.2s;
+  }
+
+  .week-card:hover { background: #1e1e30; }
+
+  .week-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .week-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .week-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── RESULTS ── */
+  .results {
+    padding: 80px 24px;
+    background: var(--steel);
+    text-align: center;
+    position: relative;
+  }
+
+  .results::before, .results::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+  .results::before { top: 0; }
+  .results::after { bottom: 0; }
+
+  .results-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(34px, 6vw, 56px);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 52px;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    max-width: 800px;
+    margin: 0 auto 52px;
+  }
+
+  .result-card {
+    background: var(--black);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--orange2));
+  }
+
+  .result-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 54px;
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--orange), var(--orange2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .result-label {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    padding: 80px 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .testimonials-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(34px, 6vw, 56px);
+    font-weight: 900;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .testi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 24px;
+  }
+
+  .stars {
+    color: var(--orange);
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .testi-text {
+    font-size: 15px;
+    color: #ccc;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .testi-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--orange), var(--orange2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .testi-name { font-weight: 600; font-size: 14px; }
+  .testi-role { font-size: 12px; color: var(--muted); }
+
+  /* ── GUARANTEE ── */
+  .guarantee {
+    padding: 80px 24px;
+    text-align: center;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(232,97,26,0.08) 0%, transparent 70%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .guarantee-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    border: 2px solid var(--orange);
+    font-size: 38px;
+    margin-bottom: 28px;
+  }
+
+  .guarantee-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .guarantee-text {
+    max-width: 500px;
+    margin: 0 auto;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    padding: 80px 24px 100px;
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .cta-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(38px, 8vw, 70px);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.95;
+    margin-bottom: 20px;
+  }
+
+  .cta-title span {
+    background: linear-gradient(135deg, var(--orange), var(--orange2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cta-desc {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+
+  .cta-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px 32px;
+    margin-bottom: 24px;
+  }
+
+  .cta-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .cta-price-old {
+    font-size: 22px;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .cta-price-new {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 54px;
+    font-weight: 900;
+    color: var(--orange);
+    line-height: 1;
+  }
+
+  .cta-price-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .cta-includes {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+    margin-bottom: 32px;
+  }
+
+  .cta-includes li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: #ccc;
+  }
+
+  .cta-includes li .check {
+    color: var(--orange);
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .cta-btn-full {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, var(--orange), var(--orange2));
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 0 50px rgba(232,97,26,0.4);
+  }
+
+  .cta-btn-full:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 70px rgba(232,97,26,0.55);
+  }
+
+  .safe-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 16px;
+  }
+
+  /* ── FAQ ── */
+  .faq {
+    padding: 80px 24px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .faq-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 900;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 44px;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+  }
+
+  .faq-q {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .faq-q::after {
+    content: '+';
+    color: var(--orange);
+    font-size: 22px;
+    font-weight: 300;
+    flex-shrink: 0;
+  }
+
+  .faq-a {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .trust-row { flex-direction: column; align-items: center; gap: 14px; }
+    .cta-box { padding: 28px 20px; }
+    .results-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-title, .eyebrow, .hero-sub, .price-pill, .cta-btn {
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .eyebrow        { animation-delay: 0.1s; }
+  .hero-title     { animation-delay: 0.2s; }
+  .hero-sub       { animation-delay: 0.35s; }
+  .price-pill     { animation-delay: 0.45s; }
+  .cta-btn        { animation-delay: 0.55s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="eyebrow">12-Week Beginner Program — PDF Guide</div>
+  <h1 class="hero-title">
+    Built
+    <span>From Zero</span>
+  </h1>
+  <p class="hero-sub">
+    No gym experience. No equipment required.<br>
+    <strong>Just 30 minutes a day</strong> to build real strength, more energy, and a body you're proud of — starting this week.
+  </p>
+  <div class="price-pill">
+    <span class="price-old">$14.99</span>
+    <span class="price-new">$9.99</span>
+    <a href="https://payhip.com/b/D5nf4" class="cta-btn">Get Instant Access →</a>
+  </div>
+  <div class="trust-row">
+    <div class="trust-item"><div class="dot"></div> Instant PDF Download</div>
+    <div class="trust-item"><div class="dot"></div> No equipment needed</div>
+    <div class="trust-item"><div class="dot"></div> 30-day money-back guarantee</div>
+    <div class="trust-item"><div class="dot"></div> 100% beginner-friendly</div>
+  </div>
+</section>
+
+<!-- ══ PAIN ══ -->
+<section class="pain">
+  <div class="section-label">Sound familiar?</div>
+  <h2 class="pain-title">You've tried before.<br>It didn't stick.</h2>
+  <ul class="pain-list">
+    <li><span class="x">✗</span> You start strong for a week, then lose motivation with no clear plan</li>
+    <li><span class="x">✗</span> YouTube workouts feel random — no progression, no structure</li>
+    <li><span class="x">✗</span> You feel embarrassed at the gym not knowing what to do</li>
+    <li><span class="x">✗</span> You don't see results, so you quit — then the guilt cycle starts again</li>
+  </ul>
+</section>
+
+<div class="divider">The problem wasn't your willpower. It was your plan.</div>
+
+<!-- ══ WHAT'S INSIDE ══ -->
+<section class="inside">
+  <div class="inside-header">
+    <div class="section-label">What's inside</div>
+    <h2 class="inside-title">12 Weeks.<br>12 Exercises. One system.</h2>
+  </div>
+  <div class="weeks-grid">
+    <div class="week-card">
+      <div class="week-num">Week 1–2</div>
+      <div class="week-name">Wake Up</div>
+      <div class="week-desc">Daily walking + breathing drills. Build the habit before the intensity.</div>
+    </div>
+    <div class="week-card">
+      <div class="week-num">Week 3–4</div>
+      <div class="week-name">Activate</div>
+      <div class="week-desc">Bodyweight strength basics. Squats, push-ups, and core activation done right.</div>
+    </div>
+    <div class="week-card">
+      <div class="week-num">Week 5–6</div>
+      <div class="week-name">Build</div>
+      <div class="week-desc">Resistance progressions and cardio intervals that actually burn fat.</div>
+    </div>
+    <div class="week-card">
+      <div class="week-num">Week 7–8</div>
+      <div class="week-name">Strengthen</div>
+      <div class="week-desc">Full-body compound movements. This is where you start to look different.</div>
+    </div>
+    <div class="week-card">
+      <div class="week-num">Week 9–10</div>
+      <div class="week-name">Push</div>
+      <div class="week-desc">HIIT sessions added in. Short, intense, impossible to ignore in the mirror.</div>
+    </div>
+    <div class="week-card">
+      <div class="week-num">Week 11–12</div>
+      <div class="week-name">Own It</div>
+      <div class="week-desc">Recovery science + flexible routine so you keep going long after week 12.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RESULTS ══ -->
+<section class="results">
+  <div class="section-label">By the end of 12 weeks</div>
+  <h2 class="results-title">What you'll actually feel</h2>
+  <div class="results-grid">
+    <div class="result-card">
+      <div class="result-num">3×</div>
+      <div class="result-label">more energy throughout your day</div>
+    </div>
+    <div class="result-card">
+      <div class="result-num">+40%</div>
+      <div class="result-label">improvement in strength and endurance</div>
+    </div>
+    <div class="result-card">
+      <div class="result-num">0</div>
+      <div class="result-label">gym required. No equipment, no excuses</div>
+    </div>
+    <div class="result-card">
+      <div class="result-num">12</div>
+      <div class="result-label">weeks to a body and mindset you respect</div>
+    </div>
+  </div>
+  <a href="https://payhip.com/b/D5nf4" class="cta-btn">Start My Transformation — $9.99</a>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="testimonials">
+  <h2 class="testimonials-title">Real guys. Real results.</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"I tried three different programs before this. This one finally made sense. Week 4 I started seeing my arms change. Never happened before."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">K</div>
+        <div>
+          <div class="testi-name">Khalid M.</div>
+          <div class="testi-role">Started as a complete beginner</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"The structure is what got me. Every day I knew exactly what to do. No guessing. By week 8 I stopped skipping days entirely."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="testi-name">Adam R.</div>
+          <div class="testi-role">Lost 6kg in 90 days</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"30 minutes a day. That's it. I do it before work. My posture, my sleep, my confidence — all improved. Worth every penny."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">Y</div>
+        <div>
+          <div class="testi-name">Youssef T.</div>
+          <div class="testi-role">Working professional, no gym</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GUARANTEE ══ -->
+<section class="guarantee">
+  <div class="guarantee-badge">🛡️</div>
+  <h2 class="guarantee-title">30-Day Money-Back Guarantee</h2>
+  <p class="guarantee-text">
+    Try the full program for 30 days. If you follow the plan and don't see a real difference in your energy, strength, or how you look — email us for a full refund. No questions, no hassle.
+  </p>
+</section>
+
+<!-- ══ CTA BOX ══ -->
+<section class="cta-section">
+  <h2 class="cta-title">Your body in<br><span>12 weeks</span></h2>
+  <p class="cta-desc">The only thing standing between you and a stronger version of yourself is a decision.</p>
+  <div class="cta-box">
+    <div class="cta-price-row">
+      <span class="cta-price-old">$14.99</span>
+      <span class="cta-price-new">$9.99</span>
+    </div>
+    <div class="cta-price-note">One-time payment. Instant download. Yours forever.</div>
+    <ul class="cta-includes">
+      <li><span class="check">✓</span> Full 12-Week PDF Program (12 exercises)</li>
+      <li><span class="check">✓</span> Day-by-day workout schedule</li>
+      <li><span class="check">✓</span> Beginner nutrition overview</li>
+      <li><span class="check">✓</span> Recovery & sleep guide</li>
+      <li><span class="check">✓</span> Lifetime access — no subscription</li>
+    </ul>
+    <a href="https://payhip.com/b/D5nf4" class="cta-btn-full">Get Instant Access — $9.99 →</a>
+  </div>
+  <div class="safe-note">🔒 Secure checkout via Payhip · PayPal & all major cards accepted</div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="faq">
+  <h2 class="faq-title">Common Questions</h2>
+  <div class="faq-item">
+    <div class="faq-q">Do I need a gym or equipment?</div>
+    <div class="faq-a">No. Every exercise in the program is designed for home use — no weights, no machines. Just your body and 30 minutes.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">I've never worked out in my life. Is this for me?</div>
+    <div class="faq-a">Yes — this guide was built specifically for beginners. Week 1 starts slow and every week builds from the last. You won't feel lost.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">How long are the workouts?</div>
+    <div class="faq-a">About 25–35 minutes per day. Designed around real schedules — you can do it before work, after, or on a lunch break.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">What format is the guide?</div>
+    <div class="faq-a">It's a PDF you can download instantly after purchase — read on your phone, tablet, or print it out.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">What if it doesn't work for me?</div>
+    <div class="faq-a">Full 30-day refund. Follow the plan and if you're not satisfied, contact us and we'll refund you — no questions asked.</div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Built From Zero · All rights reserved · <a href="https://payhip.com/b/D5nf4" style="color: var(--orange); text-decoration: none;">Buy on Payhip</a>
+</footer>
+
+</body>
+</html>
